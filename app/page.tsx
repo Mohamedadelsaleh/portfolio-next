@@ -1,5 +1,6 @@
 import { getDb } from '@/lib/db';
 import StripBoot from './components/StripBoot';
+import ContactForm from './components/ContactForm';
 
 export const dynamic = 'force-dynamic';
 
@@ -192,6 +193,7 @@ export default async function Page() {
               <a className="btn" href="https://github.com/Mohamedadelsaleh" target="_blank" rel="noopener">GitHub</a>
               <a className="btn" href="https://www.linkedin.com/in/mohamed-adel-saleh/" target="_blank" rel="noopener">LinkedIn</a>
             </div>
+            <ContactForm />
             <a className="talk__mail" href="mailto:mohamed.adel.saleh77@gmail.com">mohamed.adel.saleh77@gmail.com</a>
             <img className="talk__scene" src="/assets/scene-contact.svg" alt="" width={1440} height={640} loading="lazy" />
           </div>
@@ -222,6 +224,7 @@ export default async function Page() {
       />
       <script src="/assets/work-data.js"></script>
       <script src="/assets/work-strip.js"></script>
+      <link rel="stylesheet" href="/assets/contact-form.css" />
     </>
   );
 }

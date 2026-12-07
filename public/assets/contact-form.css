@@ -1,0 +1,74 @@
+/* contact-form.css — the note under the talk buttons.
+   Kept out of styles.css so the original stylesheet stays byte-identical. */
+
+.note{
+  position:relative;z-index:1;
+  width:min(560px,100%);
+  margin:clamp(24px,3.4vw,36px) auto 0;
+  padding:clamp(20px,3vw,28px) clamp(18px,3vw,26px) clamp(18px,2.6vw,22px);
+  text-align:left;
+  background:
+    repeating-linear-gradient(to bottom,transparent 0 27px,rgba(29,30,26,.07) 27px 28px),
+    #f6efdf;
+  border:2px solid rgba(29,30,26,.55);
+  border-radius:14px 9px 16px 7px / 9px 16px 7px 14px;
+  transform:rotate(-.35deg);
+  box-shadow:0 14px 28px rgba(40,20,10,.16);
+}
+.note::before{
+  content:"";
+  position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-2deg);
+  width:88px;height:20px;
+  background:rgba(255,250,238,.62);
+  border:1px solid rgba(29,30,26,.14);
+  box-shadow:0 1px 2px rgba(29,30,26,.08);
+}
+.note__form{display:flex;flex-direction:column;gap:12px}
+.note__kicker{
+  margin:0 0 2px;font-size:22px;line-height:1;color:var(--terra,#ac5230);
+}
+.note__row{display:flex;gap:14px;flex-wrap:wrap}
+.note__field{display:flex;flex-direction:column;gap:4px;flex:1 1 180px;min-width:0}
+.note__field--wide{flex-basis:100%}
+.note__field span{font-size:19px;line-height:1;color:var(--ink-soft,#46473f)}
+.note__field input,.note__field textarea{
+  font:inherit;color:var(--ink,#1d1e1a);
+  padding:8px 2px 6px;
+  background:transparent;
+  border:0;border-bottom:1.5px dashed rgba(29,30,26,.45);
+  border-radius:0;
+  outline:none;
+}
+.note__field textarea{resize:vertical;min-height:74px;line-height:1.45}
+.note__field input:focus,.note__field textarea:focus{
+  border-bottom-color:var(--terra,#ac5230);
+  box-shadow:0 1px 0 0 var(--terra,#ac5230);
+}
+.note__trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.note__foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:2px}
+.note__send{
+  display:inline-flex;align-items:center;gap:8px;
+  min-height:44px;padding:11px 22px;
+  font:inherit;font-size:15px;font-weight:600;
+  color:#f6efdf;background:var(--ink,#1d1e1a);
+  border:2px solid var(--ink,#1d1e1a);
+  border-radius:12px 8px 14px 9px / 8px 14px 9px 12px;
+  cursor:pointer;
+  transition:transform .18s ease,background .18s ease,color .18s ease;
+}
+.note__send:hover:not(:disabled){background:transparent;color:var(--ink,#1d1e1a);transform:rotate(-.6deg)}
+.note__send:disabled{opacity:.6;cursor:progress}
+.note__hint{margin:0;font-size:18px;color:var(--ink-soft,#46473f)}
+.note__msg{
+  margin:14px 0 0;font-size:21px;line-height:1.25;
+}
+.note__msg--ok{color:#2f5d3a}
+.note__msg--error{color:#9a2f1c}
+
+@media (max-width:600px){
+  .note{transform:none;padding:20px 16px 18px}
+  .note__row{gap:10px}
+  .note__foot{gap:10px}
+  .note__send{width:100%;justify-content:center}
+  .note__field input,.note__field textarea{font-size:16px}
+}
