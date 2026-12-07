@@ -84,7 +84,7 @@ export default async function Page() {
 
         <section className="block fresh" id="fresh">
           <div className="wrap">
-            <div data-work-strip="portfolio" data-work-self="portfolio"></div>
+            <div id="work-strip" data-strip-name="portfolio"></div>
             <StripBoot />
           </div>
         </section>
