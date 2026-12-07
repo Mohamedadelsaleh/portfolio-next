@@ -1,4 +1,5 @@
 import { getDb } from '@/lib/db';
+import StripBoot from './components/StripBoot';
 
 export const dynamic = 'force-dynamic';
 
@@ -84,6 +85,7 @@ export default async function Page() {
         <section className="block fresh" id="fresh">
           <div className="wrap">
             <div data-work-strip="portfolio" data-work-self="portfolio"></div>
+            <StripBoot />
           </div>
         </section>
 
