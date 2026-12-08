@@ -45,7 +45,7 @@ export default async function Page() {
           <img className="hero__scene" src="/assets/scene-hero.svg" alt="" width={1440} height={900} />
           <div className="hero__foot">
             <a className="scroll" href="#work"><span className="scroll__line" aria-hidden="true"></span>See the work</a>
-            <a className="cv-pill" href="/Mohamed-Adel-Senior-Frontend-Engineer-CV.pdf" type="application/pdf">CV <span className="cv-pill__tag">PDF ↓</span></a>
+            <a className="cv-pill" href="/Mohamed-Adel-Senior-Frontend-Engineer.pdf" type="application/pdf">CV <span className="cv-pill__tag">PDF ↓</span></a>
           </div>
           <div className="hero__inner">
             <p className="kicker"><span className="kicker__dot" aria-hidden="true"></span>Senior frontend engineer · Cairo</p>
@@ -79,7 +79,7 @@ export default async function Page() {
                 </article>
               ))}
             </div>
-            <p className="work__hint hand">The short version of all this is on one page — <a className="work__hintlink" href="/Mohamed-Adel-Senior-Frontend-Engineer-CV.pdf" type="application/pdf">open the CV (PDF)</a> <span aria-hidden="true">↓</span></p>
+            <p className="work__hint hand">The short version of all this is on one page — <a className="work__hintlink" href="/Mohamed-Adel-Senior-Frontend-Engineer.pdf" type="application/pdf">open the CV (PDF)</a> <span aria-hidden="true">↓</span></p>
           </div>
         </section>
 
@@ -189,7 +189,7 @@ export default async function Page() {
             <p className="talk__sub">Looking for a senior frontend engineer in the Gulf, in Europe, or remote from Cairo. Available after 30 days' notice.</p>
             <div className="talk__actions">
               <a className="btn btn--solid" href="mailto:mohamed.adel.saleh77@gmail.com">Email me</a>
-              <a className="btn btn--cv" href="/Mohamed-Adel-Senior-Frontend-Engineer-CV.pdf" type="application/pdf">Download CV <span aria-hidden="true">↓</span></a>
+              <a className="btn btn--cv" href="/Mohamed-Adel-Senior-Frontend-Engineer.pdf" type="application/pdf">Download CV <span aria-hidden="true">↓</span></a>
               <a className="btn" href="https://github.com/Mohamedadelsaleh" target="_blank" rel="noopener">GitHub</a>
               <a className="btn" href="https://www.linkedin.com/in/mohamed-adel-saleh/" target="_blank" rel="noopener">LinkedIn</a>
             </div>
