@@ -27,8 +27,9 @@
 .note__kicker{
   margin:0 0 2px;font-size:22px;line-height:1;color:var(--terra,#ac5230);
 }
-.note__row{display:flex;gap:14px;flex-wrap:wrap}
-.note__field{display:flex;flex-direction:column;gap:4px;flex:1 1 180px;min-width:0}
+/* every field in one column: name, email and message each on their own line */
+.note__row{display:flex;flex-direction:column;gap:12px}
+.note__field{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;width:100%;min-width:0}
 .note__field--wide{flex-basis:100%}
 .note__field span{font-size:19px;line-height:1;color:var(--ink-soft,#46473f)}
 .note__field input,.note__field textarea{
