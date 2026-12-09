@@ -81,9 +81,17 @@ ul,ol{margin:0;padding:0;list-style:none}
   border-bottom:1px solid rgba(29,30,26,.14);
 }
 .nav__mark{
+  position:relative;overflow:hidden;
   font-family:'Inter Tight',sans-serif;font-weight:700;font-size:15px;letter-spacing:-.02em;
-  display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
   background:var(--ink);color:var(--paper);
+  box-shadow:0 0 0 1px rgba(29,30,26,.2);
+}
+/* the portrait sits over the initials, so a missing file simply shows "MA" */
+.nav__mark__face{
+  position:absolute;inset:0;border-radius:50%;
+  background-image:url('/assets/img/me.jpg');
+  background-size:cover;background-position:center 22%;background-repeat:no-repeat;
 }
 .nav__links{display:flex;gap:clamp(12px,2.4vw,26px)}
 .nav__links a{
@@ -155,19 +163,19 @@ ul,ol{margin:0;padding:0;list-style:none}
   display:inline-flex;align-items:center;gap:12px;
   font-family:'Caveat',cursive;font-size:22px;color:var(--paper-3);
 }
+/* one solid pill, one label: the same button in three colours */
 .cv-pill{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:7px 13px 8px;border-radius:999px;
-  border:1.5px solid rgba(243,233,215,.5);
-  background:rgba(43,53,80,.3);
-  color:var(--paper-3);font-family:'Caveat',cursive;font-size:20px;line-height:1;
-  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 24px;border-radius:999px;
+  border:2px solid var(--paper-3);
+  background:var(--paper-3);
+  color:var(--ink);
+  font-family:'Inter Tight',sans-serif;font-size:15px;font-weight:600;line-height:1;
+  box-shadow:0 12px 26px -16px rgba(0,0,0,.85);
+  transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease;
 }
-.cv-pill:hover{background:rgba(243,233,215,.18);border-color:var(--paper-3);transform:translateY(-1px)}
-.cv-pill__tag{
-  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;
-  text-transform:uppercase;opacity:.8;
-}
+.cv-pill:hover{background:#fff;transform:translateY(-1px);box-shadow:0 16px 30px -16px rgba(0,0,0,.9)}
+.cv-pill:focus-visible{outline-color:var(--paper-3)}
 .scroll__line{
   width:56px;height:2px;background:var(--paper-3);opacity:.7;position:relative;
 }
@@ -204,11 +212,18 @@ ul,ol{margin:0;padding:0;list-style:none}
   font-family:'Caveat',cursive;font-size:clamp(19px,2vw,23px);line-height:1.35;
   color:rgba(243,233,215,.82);
 }
+/* the CV download at the foot of the work section reads as a button, same
+   control as the pill in the hero */
 .work__hintlink{
-  color:var(--sun);border-bottom:1.5px solid rgba(240,176,112,.5);padding-bottom:2px;
-  transition:border-color .2s ease;
+  display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;margin-top:14px;
+  padding:13px 24px;border-radius:999px;
+  border:2px solid var(--sun);background:var(--sun);color:var(--ink);
+  font-family:'Inter Tight',sans-serif;font-size:15px;font-weight:600;line-height:1;
+  box-shadow:0 12px 26px -16px rgba(0,0,0,.9);
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
 }
-.work__hintlink:hover{border-bottom-color:var(--sun)}
+.work__hintlink:hover{background:#f7c084;border-color:#f7c084;transform:translateY(-1px)}
+.work__hintlink:focus-visible{outline-color:var(--paper-3)}
 
 /* ---------- work cards ---------- */
 .work-grid{
@@ -421,8 +436,13 @@ ul,ol{margin:0;padding:0;list-style:none}
 .btn:hover{background:rgba(251,246,236,.16);transform:translateY(-1px)}
 .btn--solid{background:var(--paper-3);color:var(--ink)}
 .btn--solid:hover{background:#fff;color:var(--ink)}
-.btn--cv{border-width:2px}
-.btn--cv span{font-size:13px;opacity:.85}
+.btn--cv{
+  gap:8px;
+  background:var(--sun);border-color:var(--sun);border-width:2px;
+  color:var(--ink);font-weight:600;
+  box-shadow:0 10px 22px -14px rgba(0,0,0,.65);
+}
+.btn--cv:hover{background:#f7c084;border-color:#f7c084;color:var(--ink)}
 .talk__mail{
   display:inline-flex;align-items:center;min-height:24px;
   margin-top:clamp(16px,2.4vw,24px);
