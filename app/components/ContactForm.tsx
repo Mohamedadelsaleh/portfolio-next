@@ -21,21 +21,21 @@ export default function ContactForm() {
   return (
     <div className="note">
       <form className="note__form" action={action}>
-        <p className="note__kicker hand">or leave a note</p>
+        <p className="note__kicker hand">Or Leave a Note</p>
 
         <div className="note__row">
           <label className="note__field">
-            <span className="hand">your name</span>
+            <span className="hand">Your Name</span>
             <input name="name" type="text" required minLength={2} maxLength={80} autoComplete="name" />
           </label>
           <label className="note__field">
-            <span className="hand">your email</span>
+            <span className="hand">Your Email</span>
             <input name="email" type="email" required maxLength={160} autoComplete="email" />
           </label>
         </div>
 
         <label className="note__field note__field--wide">
-          <span className="hand">what you have in mind</span>
+          <span className="hand">What you have in mind?</span>
           <textarea name="message" rows={3} required minLength={10} maxLength={2000} />
         </label>
 

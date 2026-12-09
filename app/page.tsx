@@ -1,37 +1,21 @@
-import { getDb } from '@/lib/db';
 import StripBoot from './components/StripBoot';
 import ContactForm from './components/ContactForm';
+import { WORK_CARDS } from './work-cards';
 
-export const dynamic = 'force-dynamic';
-
-type WorkDoc = {
-  _id: unknown;
-  kind: string;
-  order: number;
-  no?: string;
-  title: string;
-  tag?: string;
-  blurb?: string;
-  chips?: string[];
-  url?: string;
-  img?: string;
-  alt?: string;
-};
-
-export default async function Page() {
-  const db = await getDb();
-  const cards = (await db
-    .collection('work')
-    .find({ kind: 'card' })
-    .sort({ order: 1 })
-    .toArray()) as unknown as WorkDoc[];
+export default function Page() {
+  const cards = WORK_CARDS;
 
   return (
     <>
       <div className="progress" aria-hidden="true"><span id="bar"></span></div>
 
       <header className="nav">
-        <a className="nav__mark" href="#top" aria-label="Mohamed Adel, back to top">MA</a>
+        {/* the circle holds his portrait from /assets/img/me.jpg; until that file
+            exists the initials underneath are what shows */}
+        <a className="nav__mark" href="#top" aria-label="Mohamed Adel, back to top">
+          <span className="nav__mark__initials" aria-hidden="true">MA</span>
+          <span className="nav__mark__face" aria-hidden="true" />
+        </a>
         <nav className="nav__links">
           <a href="#work">Work</a>
           <a href="#about">About</a>
@@ -45,7 +29,7 @@ export default async function Page() {
           <img className="hero__scene" src="/assets/scene-hero.svg" alt="" width={1440} height={900} />
           <div className="hero__foot">
             <a className="scroll" href="#work"><span className="scroll__line" aria-hidden="true"></span>See the work</a>
-            <a className="cv-pill" href="/Mohamed-Adel-Senior-Frontend-Engineer.pdf" type="application/pdf">CV <span className="cv-pill__tag">PDF ↓</span></a>
+            <a className="cv-pill" href="/Mohamed-Adel-Senior-Frontend-Engineer.pdf" type="application/pdf">Download CV <span aria-hidden="true">↓</span></a>
           </div>
           <div className="hero__inner">
             <p className="kicker"><span className="kicker__dot" aria-hidden="true"></span>Senior frontend engineer · Cairo</p>
@@ -58,14 +42,14 @@ export default async function Page() {
           <div className="wrap">
             <p className="eyebrow hand">page one — the work</p>
             <h2 className="block__title">SELECTED<br />WORK</h2>
-            <p className="block__sub">Four things I built end to end. Every screenshot is the live app, opened and clicked through on 7 Dec 2026.</p>
+            <p className="block__sub">Four things I built end to end. Every screenshot is the live app, opened and clicked through.</p>
 
             <div className="work-grid">
               {cards.map((card) => (
-                <article className="card" key={String(card._id)}>
+                <article className="card" key={card.no}>
                   <span className="tape" aria-hidden="true"></span>
                   <a className="card__shot" href={card.url} target="_blank" rel="noopener">
-                    <img src={card.img} alt={card.alt} width={1280} height={720} loading="lazy" decoding="async" />
+                    <img src={card.img} alt={card.alt} width={card.w} height={card.h} loading="lazy" decoding="async" />
                   </a>
                   <div className="card__body">
                     <p className="card__no">{card.no}</p>
@@ -79,7 +63,9 @@ export default async function Page() {
                 </article>
               ))}
             </div>
-            <p className="work__hint hand">The short version of all this is on one page — <a className="work__hintlink" href="/Mohamed-Adel-Senior-Frontend-Engineer.pdf" type="application/pdf">open the CV (PDF)</a> <span aria-hidden="true">↓</span></p>
+            <p className="work__hint hand">The short version of all this is on one page.
+              <a className="work__hintlink" href="/Mohamed-Adel-Senior-Frontend-Engineer.pdf" type="application/pdf">Open the CV <span aria-hidden="true">↓</span></a>
+            </p>
           </div>
         </section>
 
