@@ -73,13 +73,23 @@
     var FADE = 1500;                   // it arrives while someone is reading
     var KEY = 'ma-ambient';
     var label = soundBtn.querySelector('.sound__label');
+    // Once the visitor turns the sound off, nothing but the button brings it
+    // back: not a scroll, not a click, not the next page load.
+    var muted = false;
 
     var paint = function (state) {
       on = state;
       soundBtn.setAttribute('aria-pressed', state ? 'true' : 'false');
       if (label) label.textContent = state ? 'Sound on' : 'Sound off';
     };
-    var remember = function (v) { try { sessionStorage.setItem(KEY, v); } catch (e) {} };
+    var remember = function (v) {
+      try { localStorage.setItem(KEY, v); return; } catch (e) {}
+      try { sessionStorage.setItem(KEY, v); } catch (e) {}
+    };
+    var recall = function () {
+      try { var v = localStorage.getItem(KEY); if (v) return v; } catch (e) {}
+      try { return sessionStorage.getItem(KEY); } catch (e) { return null; }
+    };
 
     // The element is built the first time the page decides to play, so the file
     // is never fetched before that and nothing waits on it.
@@ -107,6 +117,7 @@
     // Browsers only hand out playback after a gesture, so the first one anywhere
     // on the page finishes what the autoplay attempt could not start.
     var first = function (e) {
+      if (muted) return;                                          // they said no
       if (e && e.target && soundBtn.contains(e.target)) return;  // the button starts itself
       start();
     };
@@ -114,6 +125,7 @@
     // second rather than one per event; the press and key listeners are exact.
     var lastNudge = 0;
     var nudge = function (e) {
+      if (muted) return;
       if (e && e.target && soundBtn.contains(e.target)) return;
       var now = Date.now();
       if (now - lastNudge < 1000) return;
@@ -135,12 +147,12 @@
       window.removeEventListener('pointerdown', first);
       window.removeEventListener('touchstart', first);
       window.removeEventListener('keydown', first);
-      window.removeEventListener('wheel', first);
-      window.removeEventListener('scroll', first);
+      window.removeEventListener('wheel', nudge);
+      window.removeEventListener('scroll', nudge);
     };
 
     var start = function () {
-      if (on || starting) return;      // many gestures, one start
+      if (muted || on || starting) return;   // many gestures, one start; a mute is final
       starting = true;
       var mine = ++attempt;
       var a = ensure();
@@ -159,12 +171,13 @@
         clearInterval(fadeTimer);
         a.volume = 0;
         paint(false);                  // nothing is playing, so it says off
-        arm();                         // a real gesture will do it
+        if (!muted) arm();             // a real gesture will do it
       };
       if (p && p.then) { p.then(ok, no); } else { ok(); }
     };
 
     var stop = function () {
+      muted = true;
       attempt++;
       starting = false;
       disarm();
@@ -174,14 +187,14 @@
       remember('off');
     };
 
-    soundBtn.addEventListener('click', function () { if (on) { stop(); } else { start(); } });
+    soundBtn.addEventListener('click', function () {
+      if (on) { stop(); } else { muted = false; start(); }
+    });
 
     // Try immediately, but only once the first paint is out of the way. A stored
-    // "off" wins: someone who turned it off is not fought on their next page.
+    // "off" wins, and it wins for good: nothing is armed, so no gesture restarts it.
     var boot = function () {
-      var stored = null;
-      try { stored = sessionStorage.getItem(KEY); } catch (e) {}
-      if (stored === 'off') { paint(false); return; }
+      if (recall() === 'off') { muted = true; paint(false); return; }
       start();
     };
     if (doc.readyState === 'complete') setTimeout(boot, 0);
