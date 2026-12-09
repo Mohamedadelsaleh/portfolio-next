@@ -174,6 +174,7 @@
       armed = true;
       window.addEventListener('pointerdown', onAction, { passive: true });
       window.addEventListener('touchstart', onAction, { passive: true });
+      window.addEventListener('click', onAction);
       window.addEventListener('keydown', onAction);
       window.addEventListener('wheel', onScroll, { passive: true });
       window.addEventListener('scroll', onScroll, { passive: true });
@@ -183,6 +184,7 @@
       armed = false;
       window.removeEventListener('pointerdown', onAction);
       window.removeEventListener('touchstart', onAction);
+      window.removeEventListener('click', onAction);
       window.removeEventListener('keydown', onAction);
       window.removeEventListener('wheel', onScroll);
       window.removeEventListener('scroll', onScroll);
