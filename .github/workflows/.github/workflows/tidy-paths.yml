@@ -1,0 +1,36 @@
+name: tidy-paths
+
+on:
+  push:
+    paths:
+      - '.github/workflows/tidy-paths.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tidy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Put files at their real paths
+        run: |
+          set -eux
+          git config user.name "Mohamedadelsaleh"
+          git config user.email "mohamedadelsaleh@users.noreply.github.com"
+          img=public/assets/img
+          for base in me.jpg mercator.png mise.png raseef.png sidea.png clinic.png evently.png; do
+            for f in "$img"/*-"$base"; do
+              if [ -e "$f" ]; then git mv -f "$f" "$img/$base"; fi
+            done
+          done
+          if [ -f app/29-page.tsx ]; then git mv -f app/29-page.tsx app/page.tsx; fi
+          if [ -f app/30-work-cards.ts ]; then git mv -f app/30-work-cards.ts app/work-cards.ts; fi
+          if [ -f app/components/26-ContactForm.tsx ]; then git mv -f app/components/26-ContactForm.tsx app/components/ContactForm.tsx; fi
+          git add -A
+          git status --short
+          git commit -m "Put the profile pass files at their real paths"
+          git push origin HEAD:main
