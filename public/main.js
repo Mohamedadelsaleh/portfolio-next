@@ -59,36 +59,35 @@
     raf(function () { progress(); ticking = false; });
   }, { passive: true });
   progress();
-
-  /* ---------- ambient sound: on as soon as the page can, off on request ---------- */
+  /* ---------- ambient sound ----------
+     The visitor's first action anywhere on the page starts it, and it plays on.
+     Pressing the sound button stops it completely: after that no scroll, no
+     click, no download brings it back, only the button itself. */
   var soundBtn = doc.getElementById('sound');
   if (soundBtn) {
     var audio = null;
-    var on = false;
+    var playing = false;
     var starting = false;
     var armed = false;
+    var muted = false;                 // the visitor pressed it off: final until they press it on
     var fadeTimer = 0;
     var attempt = 0;
+    var lastNudge = 0;
     var TARGET = 0.55;                 // sits under the page, never over it
     var FADE = 1500;                   // it arrives while someone is reading
-    var KEY = 'ma-ambient-v3';       // new key: earlier builds left stale 'off' values behind
     var label = soundBtn.querySelector('.sound__label');
-    // Once the visitor turns the sound off, nothing but the button brings it
-    // back: not a scroll, not a click, not the next page load.
-    var muted = false;
+
+    // A mute stored by an earlier build belongs to that visit, not this one, so
+    // it is cleared instead of obeyed: it used to leave the site silent forever.
+    try {
+      localStorage.removeItem('ma-ambient-v3');
+      sessionStorage.removeItem('ma-ambient-v3');
+    } catch (e) {}
 
     var paint = function (state) {
-      on = state;
+      playing = state;
       soundBtn.setAttribute('aria-pressed', state ? 'true' : 'false');
       if (label) label.textContent = state ? 'Sound on' : 'Sound off';
-    };
-    var remember = function (v) {
-      try { localStorage.setItem(KEY, v); return; } catch (e) {}
-      try { sessionStorage.setItem(KEY, v); } catch (e) {}
-    };
-    var recall = function () {
-      try { var v = localStorage.getItem(KEY); if (v) return v; } catch (e) {}
-      try { return sessionStorage.getItem(KEY); } catch (e) { return null; }
     };
 
     // The element is built the first time the page decides to play, so the file
@@ -98,7 +97,7 @@
       audio = new Audio();
       audio.loop = true;
       audio.preload = 'auto';
-      audio.src = 'assets/ambient-loop.mp3';
+      audio.src = '/assets/ambient-loop.mp3';
       audio.volume = 0;
       return audio;
     };
@@ -114,17 +113,55 @@
       }, 50);
     };
 
-    // Browsers only hand out playback after a gesture, so the first one anywhere
-    // on the page finishes what the autoplay attempt could not start.
-    var first = function (e) {
-      if (muted) return;                                          // they said no
-      if (e && e.target && soundBtn.contains(e.target)) return;  // the button starts itself
+    var start = function () {
+      if (muted || playing || starting) return;   // many gestures, one start; a mute is final
+      starting = true;
+      var mine = ++attempt;
+      var a = ensure();
+      var p = null;
+      try { p = a.play(); } catch (e) { p = null; }
+      var ok = function () {
+        if (mine !== attempt) return;
+        starting = false;
+        fadeIn();
+        paint(true);
+        disarm();
+      };
+      var no = function () {
+        if (mine !== attempt) return;
+        starting = false;
+        clearInterval(fadeTimer);
+        try { a.pause(); } catch (e) {}
+        a.volume = 0;
+        paint(false);                 // nothing is playing, so it says off
+      };
+      if (p && p.then) { p.then(ok, no); } else { ok(); }
+    };
+
+    var stop = function () {
+      muted = true;                   // from here on nothing but the button restarts it
+      attempt++;
+      starting = false;
+      disarm();
+      clearInterval(fadeTimer);
+      if (audio) {
+        try { audio.pause(); } catch (e) {}
+        try { audio.currentTime = 0; } catch (e) {}
+        audio.volume = 0;
+      }
+      paint(false);
+    };
+
+    // Any action counts, but the button deals with itself. Once the visitor has
+    // turned the sound off these listeners are gone, so nothing can fire them.
+    var onAction = function (e) {
+      if (muted) return;
+      if (e && e.target && soundBtn.contains(e.target)) return;
       start();
     };
     // Scrolling is not a user activation everywhere, so it gets one attempt a
     // second rather than one per event; the press and key listeners are exact.
-    var lastNudge = 0;
-    var nudge = function (e) {
+    var onScroll = function (e) {
       if (muted) return;
       if (e && e.target && soundBtn.contains(e.target)) return;
       var now = Date.now();
@@ -133,71 +170,31 @@
       start();
     };
     var arm = function () {
-      if (armed) return;
+      if (armed || muted) return;
       armed = true;
-      window.addEventListener('pointerdown', first, { passive: true });
-      window.addEventListener('touchstart', first, { passive: true });
-      window.addEventListener('keydown', first);
-      window.addEventListener('wheel', nudge, { passive: true });
-      window.addEventListener('scroll', nudge, { passive: true });
+      window.addEventListener('pointerdown', onAction, { passive: true });
+      window.addEventListener('touchstart', onAction, { passive: true });
+      window.addEventListener('keydown', onAction);
+      window.addEventListener('wheel', onScroll, { passive: true });
+      window.addEventListener('scroll', onScroll, { passive: true });
     };
     var disarm = function () {
       if (!armed) return;
       armed = false;
-      window.removeEventListener('pointerdown', first);
-      window.removeEventListener('touchstart', first);
-      window.removeEventListener('keydown', first);
-      window.removeEventListener('wheel', nudge);
-      window.removeEventListener('scroll', nudge);
-    };
-
-    var start = function () {
-      if (muted || on || starting) return;   // many gestures, one start; a mute is final
-      starting = true;
-      var mine = ++attempt;
-      var a = ensure();
-      var p = a.play();
-      var ok = function () {
-        if (mine !== attempt) return;
-        starting = false;
-        disarm();
-        fadeIn();
-        paint(true);
-        remember('on');
-      };
-      var no = function () {
-        if (mine !== attempt) return;
-        starting = false;
-        clearInterval(fadeTimer);
-        a.volume = 0;
-        paint(false);                  // nothing is playing, so it says off
-        if (!muted) arm();             // a real gesture will do it
-      };
-      if (p && p.then) { p.then(ok, no); } else { ok(); }
-    };
-
-    var stop = function () {
-      muted = true;
-      attempt++;
-      starting = false;
-      disarm();
-      clearInterval(fadeTimer);
-      if (audio) { audio.pause(); audio.currentTime = 0; audio.volume = 0; }
-      paint(false);
-      remember('off');
+      window.removeEventListener('pointerdown', onAction);
+      window.removeEventListener('touchstart', onAction);
+      window.removeEventListener('keydown', onAction);
+      window.removeEventListener('wheel', onScroll);
+      window.removeEventListener('scroll', onScroll);
     };
 
     soundBtn.addEventListener('click', function () {
-      if (on) { stop(); } else { muted = false; start(); }
+      if (playing || starting) { stop(); return; }   // a press while it plays means off
+      muted = false;                                 // and it is the only way back on
+      start();
+      if (!playing && !starting) arm();              // the browser refused: a later action retries
     });
 
-    // Try immediately, but only once the first paint is out of the way. A stored
-    // "off" wins, and it wins for good: nothing is armed, so no gesture restarts it.
-    var boot = function () {
-      if (recall() === 'off') { muted = true; paint(false); return; }
-      start();
-    };
-    if (doc.readyState === 'complete') setTimeout(boot, 0);
-    else raf(function () { setTimeout(boot, 0); });
+    arm();   // no autoplay attempt at load: the visitor's first action starts it
   }
 })();
