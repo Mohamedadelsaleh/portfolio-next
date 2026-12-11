@@ -42,7 +42,7 @@ export default function Page() {
           <div className="wrap">
             <p className="eyebrow hand">page one — the work</p>
             <h2 className="block__title">SELECTED<br />WORK</h2>
-            <p className="block__sub">Four things I built end to end. Every screenshot is the live app, opened and clicked through.</p>
+            <p className="block__sub">Six things I built end to end. Every screenshot is the live app, opened and clicked through.</p>
 
             <div className="work-grid">
               {cards.map((card) => (
@@ -100,7 +100,7 @@ export default function Page() {
                 </figure>
                 <figure className="snap snap--d">
                   <img src="/assets/doodle-check.svg" alt="" width={56} height={56} loading="lazy" />
-                  <figcaption className="hand">four products, built end to end</figcaption>
+                  <figcaption className="hand">six products, built end to end</figcaption>
                 </figure>
               </div>
             </div>
@@ -201,8 +201,8 @@ export default function Page() {
       <script
         dangerouslySetInnerHTML={{
           __html: `window.WorkStripConfig = { portfolio: {
-  kicker: "the rest of the set, all live",
-  title: "MORE OF WHAT I SHIPPED",
+  kicker: "the whole set, all live",
+  title: "EVERYTHING I'VE SHIPPED",
   sub: "Real pages, not mockups: each card opens the running site. Drag it, or switch to pages if you would rather not scroll.",
   label: "More of my work"
 }};`,
