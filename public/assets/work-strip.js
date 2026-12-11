@@ -4,7 +4,7 @@
    The list comes from the shared manifest on the portfolio, so a newly
    published site appears without editing this file. */
 (function () {
-  var MANIFEST = "https://mohamed-adel-portfolio-six.vercel.app/work.json";
+  var MANIFEST = "/work.json";
 
   function el(tag, cls, html) {
     var n = document.createElement(tag);
