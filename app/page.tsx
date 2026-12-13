@@ -12,7 +12,7 @@ export default function Page() {
       <header className="nav">
         {/* the circle holds his portrait from /assets/img/me.jpg; until that file
             exists the initials underneath are what shows */}
-        <a className="nav__mark" href="#top" aria-label="Mohamed Adel, back to top">
+        <a className="nav__mark" href="#top" aria-label="Mohamed Adel Saleh, back to top">
           <span className="nav__mark__initials" aria-hidden="true">MA</span>
           <span className="nav__mark__face" aria-hidden="true" />
         </a>
@@ -33,7 +33,7 @@ export default function Page() {
           </div>
           <div className="hero__inner">
             <p className="kicker"><span className="kicker__dot" aria-hidden="true"></span>Senior frontend engineer · Cairo</p>
-            <h1 className="hero__name">Mohamed<br />Adel</h1>
+            <h1 className="hero__name">Mohamed<br />Adel Saleh</h1>
             <p className="hero__hand hand">I build interfaces that ship, and hold.</p>
           </div>
         </section>
@@ -187,7 +187,7 @@ export default function Page() {
       </main>
 
       <footer className="foot">
-        <p>Mohamed Adel &middot; 2026</p>
+        <p>Mohamed Adel Saleh &middot; 2026</p>
       </footer>
 
       <div className="sound">
@@ -213,4 +213,4 @@ export default function Page() {
       <link rel="stylesheet" href="/assets/contact-form.css" />
     </>
   );
-}
+      }
