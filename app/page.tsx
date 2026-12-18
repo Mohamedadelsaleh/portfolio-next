@@ -210,7 +210,6 @@ export default function Page() {
       />
       <script src="/assets/work-data.js"></script>
       <script src="/assets/work-strip.js"></script>
-      <link rel="stylesheet" href="/assets/contact-form.css" />
     </>
   );
 }
