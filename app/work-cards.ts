@@ -86,4 +86,16 @@ export const WORK_CARDS: WorkCard[] = [
     w: 1280,
     h: 720,
   },
+  {
+    no: '07',
+    title: 'Room Tone',
+    blurb:
+      'A rehearsal studio rented by the hour. The week is the page: three rooms across seven days, a slot you open to book, and a booking that holds for everyone who looks after you. Next.js, TypeScript and a live MongoDB behind the grid.',
+    chips: ['Next.js', 'TypeScript', 'MongoDB', 'CSS'],
+    url: 'https://room-tone-tau.vercel.app',
+    img: '/assets/img/room-tone.png',
+    alt: 'Room Tone week timetable: three rooms booked across seven days, with the free hours in each slot',
+    w: 1440,
+    h: 754,
+  },
 ];
