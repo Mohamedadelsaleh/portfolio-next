@@ -4,6 +4,7 @@ import { WORK_CARDS } from './work-cards';
 
 export default function Page() {
   const cards = WORK_CARDS;
+  const count = cards.length;
 
   return (
     <>
@@ -42,7 +43,7 @@ export default function Page() {
           <div className="wrap">
             <p className="eyebrow hand">page one — the work</p>
             <h2 className="block__title">SELECTED<br />WORK</h2>
-            <p className="block__sub">Six things I built end to end. Every screenshot is the live app, opened and clicked through.</p>
+            <p className="block__sub">{count} things I built end to end. Every screenshot is the live app, opened and clicked through.</p>
 
             <div className="work-grid">
               {cards.map((card) => (
@@ -100,7 +101,7 @@ export default function Page() {
                 </figure>
                 <figure className="snap snap--d">
                   <img src="/assets/doodle-check.svg" alt="" width={56} height={56} loading="lazy" />
-                  <figcaption className="hand">six products, built end to end</figcaption>
+                  <figcaption className="hand">{count} products, built end to end</figcaption>
                 </figure>
               </div>
             </div>

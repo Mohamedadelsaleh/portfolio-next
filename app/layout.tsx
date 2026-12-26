@@ -1,14 +1,15 @@
+import { WORK_CARDS } from './work-cards';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Mohamed Adel — Senior Frontend Engineer',
   description:
-    'Senior frontend engineer in Cairo. React, Next.js and TypeScript for UK and Canadian product teams. Four products built end to end.',
+    `Senior frontend engineer in Cairo. React, Next.js and TypeScript for UK and Canadian product teams. ${WORK_CARDS.length} products built end to end.`,
   themeColor: '#c2d8e1',
   openGraph: {
     title: 'Mohamed Adel — Senior Frontend Engineer',
     description:
-      'React, Next.js and TypeScript for UK and Canadian product teams, from Cairo. Four products built end to end.',
+      `React, Next.js and TypeScript for UK and Canadian product teams, from Cairo. ${WORK_CARDS.length} products built end to end.`,
     type: 'website',
     images: ['/assets/img/nexsphere.png'],
   },

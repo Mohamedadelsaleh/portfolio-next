@@ -1,4 +1,4 @@
-/* The six cards in SELECTED WORK, in the order they appear.
+/* The cards in SELECTED WORK, in the order they appear.
    Kept in the repo so the page renders without a database round trip. */
 
 export type WorkCard = {
