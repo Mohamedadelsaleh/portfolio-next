@@ -43,7 +43,7 @@ export default function Page() {
           <div className="wrap">
             <p className="eyebrow hand">page one — the work</p>
             <h2 className="block__title">SELECTED<br />WORK</h2>
-            <p className="block__sub">{count} things I built end to end. Every screenshot is the live app, opened and clicked through.</p>
+            <p className="block__sub">{count} things I built. Every screenshot is the live app, opened and clicked through.</p>
 
             <div className="work-grid">
               {cards.map((card) => (
