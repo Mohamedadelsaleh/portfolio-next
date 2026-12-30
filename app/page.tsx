@@ -101,7 +101,7 @@ export default function Page() {
                 </figure>
                 <figure className="snap snap--d">
                   <img src="/assets/doodle-check.svg" alt="" width={56} height={56} loading="lazy" />
-                  <figcaption className="hand">{count} products, built end to end</figcaption>
+                  <figcaption className="hand">{count} products, six of them full-stack</figcaption>
                 </figure>
               </div>
             </div>
